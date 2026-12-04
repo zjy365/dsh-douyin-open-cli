@@ -2,15 +2,16 @@
 
 This document summarizes the exact steps and CI requirements verified against [`awesome-dsh-plugin/awesome-dsh-plugin`](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) (`awesome-dsh-plugin.com`) for publishing `zjy365/dsh-douyin-open-cli`.
 
-> **Current status**: `zjy365/dsh-douyin-open-cli` is **private** on GitHub and **no external PR has been opened**. Review everything first before flipping visibility or submitting.
+> **Current status**: `zjy365/dsh-douyin-open-cli` is **public** on GitHub and ready for submission to `awesome-dsh-plugin/awesome-dsh-plugin`.
 
 ## Pre-Submission Checklist
 
 1. **Public repository & metadata (`awesome-dsh-plugin` CI gates)**:
-   - Make `zjy365/dsh-douyin-open-cli` public on GitHub (`gh repo edit zjy365/dsh-douyin-open-cli --visibility public`).
-   - Confirm repository topics already include `dsh-plugin` and `deepseek-harness`.
-   - Note that `awesome-dsh-plugin` CI requires public repositories to be **at least 1 day old** (`GATE_EFFECTIVE_FROM` age floor in `check-submission.mjs`) when a submission PR is evaluated.
+   - Repository `zjy365/dsh-douyin-open-cli` is public on GitHub (`createdAt: 2026-12-04T05:10:44Z`).
+   - Repository topics include `dsh-plugin` and `deepseek-harness`.
+   - Note that `awesome-dsh-plugin` CI requires public repositories to be **at least 1 day old** (`MIN_AGE_DAYS = 1` in `check-submission.mjs`; `regate.yml` re-checks open PRs every 6 hours).
    - Confirm `package.json` includes `dsh.bundle.patch: "./cordis.patch.yml"` (and `"private"` is omitted) and `lib/` is committed cleanly so GitHub installs require no build scripts.
+   - `screenshots.json` beside `package.json` declares `assets/preview-en.png` and `assets/preview-zh.png` for storefront detail pages.
 2. **Optional npm publish** (recommended for faster installs via npm & registry mirror):
    - Verify package name availability (`dsh-douyin-open-cli` was verified unclaimed) and run `npm publish --access public` with provenance if desired.
    - Ensure `package.json` `repository.url` matches `git+https://github.com/zjy365/dsh-douyin-open-cli.git` so `awesome-dsh-plugin`'s `probe-npm.mjs` links the npm package automatically.
@@ -38,4 +39,4 @@ icon: https://raw.githubusercontent.com/zjy365/dsh-douyin-open-cli/main/assets/i
 - `category` uses valid `CAT_IDS` member `tools`.
 - Both `description.en` and `description.zh` are single-line strings ending cleanly.
 - `icon` points to GitHub raw raster PNG (`assets/icon-180.png`, 180x180 RGBA PNG); SVG URLs are rejected for directory storefront cards.
-- Preview images (`assets/preview-en.png`, `assets/preview-zh.png`) are referenced in the READMEs from GitHub-hosted paths (`github.com` / `raw.githubusercontent.com`) and may also be submitted for `data/screenshots.json` by maintainers.
+- Preview images (`assets/preview-en.png`, `assets/preview-zh.png`) are declared in `screenshots.json` beside `package.json` (and referenced in the READMEs) for storefront detail views.

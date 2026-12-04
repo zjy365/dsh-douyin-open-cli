@@ -38,6 +38,7 @@
     "locale/*.json",
     "docs",
     "assets",
+    "screenshots.json",
     "skills",
     "lib",
     "src",
