@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "抖音开放 CLI",
+    "description": "在对话中使用抖音视频、评论、搜索、账号数据和数字人能力，并支持引导式扫码授权。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

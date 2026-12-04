@@ -1,0 +1,115 @@
+{
+  "name": "dsh-douyin-open-cli",
+  "version": "0.1.0",
+  "description": "Douyin Open CLI plugin for DeepSeek Harness: verified CLI bootstrap, guided QR sign-in, and video, comment, search, user, and digital human tools",
+  "icon": "./icon.svg",
+  "homepage": "https://github.com/zjy365/dsh-douyin-open-cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zjy365/dsh-douyin-open-cli.git"
+  },
+  "author": "zjy365",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "douyin",
+    "douyin-open-cli",
+    "cli",
+    "connector"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./icon": "./icon.svg",
+    "./icon.svg": "./icon.svg",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "assets",
+    "skills",
+    "lib",
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.0.0",
+    "dsh": ">=0.2.2-rc.1 <0.2.3 || >=0.2.3-alpha.1 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "listedByDefault": false
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(f=>f.rmSync('lib',{recursive:true,force:true}))\"",
+    "build": "node -e \"import('node:fs').then(f=>f.rmSync('lib',{recursive:true,force:true}))\" && tsc",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "tar": "^7.5.22",
+    "zod": "^4.6.6"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.5-alpha.1 <5.0.0",
+    "@deepseek-ai/dsh-cli-account": ">=0.2.3-alpha.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-ui-connector-account": ">=0.2.3-alpha.1 <0.3.0-0",
+    "@deepseek-ai/dsh-error": ">=0.2.2-rc.1 <0.2.3 || >=0.2.3-alpha.1 <0.3.0-0",
+    "@deepseek-ai/dsh-home-paths": ">=0.0.1-rc.3 <0.0.2 || >=0.2.2-rc.1 <0.2.3 || >=0.2.3-alpha.1 <0.3.0-0",
+    "@deepseek-ai/dsh-skill-filesystem": ">=0.0.1-rc.3 <0.0.2 || >=0.2.2-rc.1 <0.2.3 || >=0.2.3-alpha.1 <0.3.0-0",
+    "@deepseek-ai/dsh-subprocess": ">=0.0.1-rc.1 <0.0.2 || >=0.2.2-rc.1 <0.2.3 || >=0.2.3-alpha.1 <0.3.0-0",
+    "@deepseek-ai/dsh-system-prompt": ">=0.0.1-rc.1 <0.0.2 || >=0.2.2-rc.1 <0.2.3 || >=0.2.3-alpha.1 <0.3.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.0.1-rc.1 <0.0.2 || >=0.2.2-rc.1 <0.2.3 || >=0.2.3-alpha.1 <0.3.0-0",
+    "@deepseek-ai/dsh-util-values": ">=0.1.2-alpha.2 <0.2.0 || >=0.2.2-rc.1 <0.2.3 || >=0.2.3-alpha.1 <0.3.0-0",
+    "@deepseek-ai/schemastery": ">=3.18.5-alpha.1 <4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-cli-account": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-connector-account": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0-alpha.2",
+    "@deepseek-ai/dsh-app-boot": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-cli-account": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-connector-account": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-error": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-home-paths": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-skill": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-skill-filesystem": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-subprocess": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-system-prompt": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-tools": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-util-values": "0.2.3-alpha.3",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.2",
+    "@types/node": "^22.20.1",
+    "@vitest/coverage-v8": "^4.1.11",
+    "tsx": "^4.23.13",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11"
+  }
+}

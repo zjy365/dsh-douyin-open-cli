@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - run: pnpm install --no-frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Build and verify committed lib/ artifacts match src/
+        run: |
+          pnpm run build
+          git diff --exit-code lib/
+
+      - name: Unit & integration tests
+        run: pnpm run test:coverage
+
+      - name: Pack dry-run & DSH trust check
+        run: |
+          npm pack --dry-run
+          npx --yes dsh-trust-check --dir . --spec "dsh-douyin-open-cli@$(node -p 'require(\"./package.json\").version')" --json

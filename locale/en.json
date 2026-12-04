@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Douyin Open CLI",
+    "description": "Use Douyin videos, comments, search, account analytics, and digital humans with guided QR authorization.",
+    "detail": "docs/DETAIL.md"
+  }
+}
